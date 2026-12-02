@@ -18,6 +18,14 @@ git clone https://github.com/liuy44972-coder/ly.git
 
 仅使用 skill 文档不需要安装任何依赖。
 
+## 克隆后直接跑示例用例
+
+```bash
+bash install.sh --self
+```
+
+把 `template/` 骨架铺到仓库根目录（已存在的文件不覆盖），生成 `.env`，并安装依赖。之后填好 `.env` 的 `API_BASE_URL`，执行 `npm run test:smoke` 即可跑示例用例。另可加 `--no-install` 跳过依赖安装。
+
 ## 装到已有项目
 
 ```bash
@@ -31,7 +39,7 @@ bash install.sh /path/to/your-project
 3. `npm install`
 4. `.env` 的 `API_BASE_URL` 已配置时运行 `npm run selfcheck`
 
-选项：`--no-install` 跳过 npm install，`--no-skeleton` 只装 skill 不铺骨架。
+选项：`--self` 把骨架铺到本仓库根（克隆后直接跑示例用），`--no-install` 跳过 npm install，`--no-skeleton` 只装 skill 不铺骨架。
 
 ## 目录结构
 

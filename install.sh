@@ -8,6 +8,7 @@
 #   4. 基址已配置时运行自检
 #
 # 选项：
+#   --self          把工程骨架铺到本仓库根目录（克隆后想直接跑示例用例时用）
 #   --no-install    跳过 npm install
 #   --no-skeleton   只装 skill，不复制工程骨架
 set -euo pipefail
@@ -16,19 +17,24 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET=""
 DO_INSTALL=1
 DO_SKELETON=1
+DO_SELF=0
 
 for arg in "$@"; do
   case "$arg" in
+    --self) DO_SELF=1 ;;
     --no-install) DO_INSTALL=0 ;;
     --no-skeleton) DO_SKELETON=0 ;;
     -h|--help)
-      sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *) TARGET="$arg" ;;
   esac
 done
 
+if [ "$DO_SELF" -eq 1 ]; then
+  TARGET="$ROOT"
+fi
 TARGET="${TARGET:-$(pwd)}"
 
 SKILLS=(
@@ -80,7 +86,12 @@ echo
 if [ "$DO_SKELETON" -eq 1 ]; then
   bootstrap="$SKILL_SRC/api-change-test-agent/template/bootstrap.sh"
   if [ "$(cd "$TARGET" && pwd)" = "$ROOT" ]; then
-    echo "[skip] 目标即本仓库，工程骨架位于 .trae/skills/api-change-test-agent/template/"
+    if [ "$DO_SELF" -eq 1 ] && [ -f "$bootstrap" ]; then
+      bash "$bootstrap" "$TARGET"
+    else
+      echo "[skip] 目标即本仓库，工程骨架位于 .trae/skills/api-change-test-agent/template/"
+      echo "       想在仓库根直接跑示例用例：bash install.sh --self"
+    fi
   elif [ -f "$bootstrap" ]; then
     bash "$bootstrap" "$TARGET"
   else
