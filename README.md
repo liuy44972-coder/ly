@@ -1,4 +1,4 @@
-# ly — 接口自动化测试 Skills
+# ly — 接口自动化测试agent
 
 面向 Trae 的接口测试技能包，共 5 个 skill，按 `.trae/skills/<name>/SKILL.md` 布局存放。**克隆后直接用 Trae 打开仓库根目录即可生效，无需安装步骤。**
 
