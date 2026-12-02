@@ -67,6 +67,10 @@ for skill in "${SKILLS[@]}"; do
     continue
   fi
   mkdir -p "$DEST/$skill"
+  if [ "$(cd "$src" && pwd)" = "$(cd "$DEST/$skill" && pwd)" ]; then
+    echo "[skill] $skill 已在目标位置，跳过"
+    continue
+  fi
   cp -R "$src"/. "$DEST/$skill"/
   echo "[skill] $skill -> .trae/skills/$skill"
 done
@@ -75,7 +79,9 @@ echo
 # 2. 复制工程骨架
 if [ "$DO_SKELETON" -eq 1 ]; then
   bootstrap="$SKILL_SRC/api-change-test-agent/template/bootstrap.sh"
-  if [ -f "$bootstrap" ]; then
+  if [ "$(cd "$TARGET" && pwd)" = "$ROOT" ]; then
+    echo "[skip] 目标即本仓库，工程骨架位于 .trae/skills/api-change-test-agent/template/"
+  elif [ -f "$bootstrap" ]; then
     bash "$bootstrap" "$TARGET"
   else
     echo "[skip] 未找到 template/bootstrap.sh"
