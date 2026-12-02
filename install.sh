@@ -115,9 +115,10 @@ fi
 # 4. 自检：基址仍是占位值时不跑，避免误报失败
 if [ -f "$TARGET/package.json" ] && [ -d "$TARGET/node_modules" ]; then
   BASE_URL="$(grep -E '^API_BASE_URL=' "$TARGET/.env" 2>/dev/null | head -1 | cut -d= -f2- || true)"
-  if [ -z "$BASE_URL" ] || printf '%s' "$BASE_URL" | grep -q 'your-test-host'; then
-    echo "[自检] 跳过：.env 的 API_BASE_URL 仍是占位值。"
-    echo "       填好后执行：cd \"$TARGET\" && npm run selfcheck"
+  if [ -z "$BASE_URL" ] || printf '%s' "$BASE_URL" | grep -qE 'your-test-host|127\.0\.0\.1|localhost'; then
+    echo "[自检] 跳过：.env 的 API_BASE_URL 指向占位值或本地 mock。"
+    echo "       离线示例：cd \"$TARGET\" && npm run test:demo"
+    echo "       接真实环境：改好 API_BASE_URL 后 npm run selfcheck"
   else
     ( cd "$TARGET" && npm run selfcheck )
   fi
@@ -128,6 +129,7 @@ fi
 echo
 echo "完成。下一步："
 if [ -f "$TARGET/package.json" ]; then
+  echo "  0) 离线跑示例：cd \"$TARGET\" && npm run test:demo"
   echo "  1) 编辑 $TARGET/.env 填 API_BASE_URL（需要登录态再填 API_TOKEN）"
   echo "  2) 替换 $TARGET/config/endpoints.js 与 config/responseCodes.js 为真实接口与业务码"
   echo "  3) cd \"$TARGET\" && npm run test:smoke"

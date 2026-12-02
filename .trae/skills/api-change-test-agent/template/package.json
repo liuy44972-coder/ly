@@ -9,6 +9,8 @@
     "cases:check:strict": "node scripts/check-case-index.js --strict",
     "test": "jest --runInBand",
     "test:smoke": "jest \"testcases/dev- smoke\" --runInBand",
+    "test:demo": "node mock/run-smoke.js",
+    "mock": "node mock/server.js",
     "test:report": "rm -rf allure-results allure-report; jest \"testcases/dev- smoke\" --runInBand --reporters=default --reporters=jest-allure2-reporter; node -e \"process.exit(0)\"; npm run allure:generate",
     "test:report:dir": "node scripts/report-dir.js",
     "perf:smoke": "cross-env PERF_SMOKE=true bash scripts/perf.sh all",

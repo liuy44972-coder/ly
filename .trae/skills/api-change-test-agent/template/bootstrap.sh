@@ -16,8 +16,9 @@ rm -f "$dst/bootstrap.sh"
 
 if [ ! -f "$dst/.env" ] && [ -f "$dst/.env.example" ]; then
   cp "$dst/.env.example" "$dst/.env"
-  echo "已生成 .env，请填入 API_BASE_URL，需要登录态时再填 API_TOKEN。"
+  echo "已生成 .env（默认指向内置 mock http://127.0.0.1:3100，接真实环境时改 API_BASE_URL）。"
 fi
 
 echo "骨架已复制到 $dst"
-echo "下一步：npm install && npm run selfcheck"
+echo "离线跑示例：npm install && npm run test:demo"
+echo "接真实环境：改 .env 的 API_BASE_URL 后 npm run test:smoke"

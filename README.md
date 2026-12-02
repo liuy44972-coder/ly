@@ -21,10 +21,12 @@ git clone https://github.com/liuy44972-coder/ly.git
 ## 克隆后直接跑示例用例
 
 ```bash
-bash install.sh --self
+git clone https://github.com/liuy44972-coder/ly.git && cd ly
+bash install.sh --self      # 铺骨架 + 安装依赖 + 生成 .env（默认指向内置 mock）
+npm run test:demo           # 自动起本地 mock，跑通 TC-NOTICE-001
 ```
 
-把 `template/` 骨架铺到仓库根目录（已存在的文件不覆盖），生成 `.env`，并安装依赖。之后填好 `.env` 的 `API_BASE_URL`，执行 `npm run test:smoke` 即可跑示例用例。另可加 `--no-install` 跳过依赖安装。
+`mock/` 是零依赖的本地服务，示例用例不依赖外网与凭据，克隆后即可全绿。接真实环境时改 `.env` 的 `API_BASE_URL`，然后 `npm run test:smoke`；也可用 `npm run mock` 单独启动本地 mock（默认 127.0.0.1:3100）。另可加 `--no-install` 跳过依赖安装。
 
 ## 装到已有项目
 
